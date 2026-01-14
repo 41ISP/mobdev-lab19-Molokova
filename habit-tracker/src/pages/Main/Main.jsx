@@ -1,5 +1,7 @@
+import { useState } from "react"
 import "./Main.css"
-const Main = () => {
+import HabitCard from "../../components/HabitCard"
+import Stats from "../../components/Stats"
     const initialHabits = [
         {
             name: "Изучить React",
@@ -20,6 +22,8 @@ const Main = () => {
 
         }
     ]
+    const Main = () => {
+        const [habits, setHabits] = useState(initialHabits)
     return(
     <div className="container">
             <header>
@@ -27,89 +31,14 @@ const Main = () => {
                 <p className="subtitle">Build better habits, one day at a time</p>
             </header>
 
-            <div className="stats-grid">
-                <div className="stat-card">
-                    <div className="stat-value">5</div>
-                    <div className="stat-label">Active Habits</div>
-                </div>
-                <div className="stat-card">
-                    <div className="stat-value">87%</div>
-                    <div className="stat-label">Completion Rate</div>
-                </div>
-                <div className="stat-card">
-                    <div className="stat-value">23</div>
-                    <div className="stat-label">Day Streak</div>
-                </div>
-            </div>
 
-            <div className="add-habit-section">
-                <h2>➕ Add New Habit</h2>
-                <form className="form-grid">
-                    <div className="form-group">
-                        <label for="habit-name">Habit Name</label>
-                        <input
-                            type="text"
-                            id="habit-name"
-                            placeholder="e.g., Morning Exercise"
-                            value="" />
-                    </div>
-
-                    <div className="form-row">
-                        <div className="form-group">
-                            <label for="frequency">Frequency</label>
-                            <select id="frequency">
-                                <option>Daily</option>
-                                <option>Weekly</option>
-                                <option>Weekdays</option>
-                                <option>Weekends</option>
-                            </select>
-                        </div>
-
-                        <div className="form-group">
-                            <label for="notification-time">
-                                Notification Time
-                            </label>
-                            <input
-                                type="time"
-                                id="notification-time"
-                                value="07:00" />
-                        </div>
-                    </div>
-
-                    <div className="form-group">
-                        <label>Color Theme</label>
-                        <div className="color-picker">
-                            <div
-                                className="color-option selected"
-                                ></div>
-                            <div
-                                className="color-option"
-                                ></div>
-                            <div
-                                className="color-option"
-                                ></div>
-                            <div
-                                className="color-option"
-                                ></div>
-                            <div
-                                className="color-option"
-                                ></div>
-                            <div
-                                className="color-option"
-                                ></div>
-                        </div>
-                    </div>
-
-                    <button type="button" className="btn btn-primary">
-                        Add Habit
-                    </button>
-                </form>
-            </div>
+        <Stats habits={habits} />
 
             <div className="habits-section">
                 <h2>📋 Today's Habits</h2>
 
-                <div className="habit-card" >
+{habits.map((el) => <HabitCard {...el}/>)}
+                {/* <div className="habit-card" >
                     <div className="habit-info">
                         <div className="habit-name">Morning Meditation</div>
                         <div className="habit-meta">
@@ -207,7 +136,7 @@ const Main = () => {
                         <div className="streak-badge">🔥 5 days</div>
                         <button className="check-btn">○</button>
                     </div>
-                </div>
+                </div> */}
             </div>
         </div>
 )}
